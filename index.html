@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshVIBE - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <div class="logo">FreshVIBE</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html" id="cart-icon">🛒 (<span id="cart-count">0</span>)</a>
+      <span id="welcome-user"></span>
+      <button onclick="logout()" id="logout-btn">Logout</button>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Fresh Styles, Fresh Vibes</h1>
+    <p>Discover the latest fashion and exclusive collections at FreshVIBE.</p>
+    <a href="shop.html"><button>Shop Now</button></a>
+  </section>
+
+  <!-- Featured Products -->
+  <!-- <main>
+    <h2>💥Top Products💥</h2>
+    <div id="product-list"></div>
+  </main> -->
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 FreshVIBE. All rights reserved.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+  <script>
+    // Redirect to login if not logged in
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    if (!currentUser) {
+      window.location.href = 'login.html';
+    } else {
+      // Show welcome
+      document.getElementById('welcome-user').textContent = `Hello, ${currentUser.name}`;
+    }
+
+    // Logout function
+    function logout() {
+      localStorage.removeItem('currentUser');
+      window.location.href = 'login.html';
+    }
+
+    // Render 3 featured products
+    renderProducts(3);
+    updateCartCount();
+  </script>
+</body>
+</html>
