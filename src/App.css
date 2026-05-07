@@ -1,0 +1,12 @@
+/* App.css — App-level layout only */
+
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1;
+  padding-top: var(--navbar-height);
+}
